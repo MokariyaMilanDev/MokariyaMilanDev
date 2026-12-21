@@ -224,8 +224,9 @@
                   Welcome to
                   <span class="text-ink font-semibold">milan.sh (v2.0)</span>.
                   Type
-                  <span
-                    class="bg-panel border border-slateLine px-1.5 py-0.5 rounded text-mint"
+  <span
+                    data-cmd="help"
+                    class="bg-panel border border-slateLine px-1.5 py-0.5 rounded text-mint cursor-pointer hover:border-mint"
                     >help</span
                   >
                   or click a command pill below to inspect the system.
@@ -238,7 +239,8 @@
                 class="border-t border-slateLine px-4 py-3 bg-panel/70 flex items-center gap-2"
               >
                 <span
-                  class="font-mono text-xs sm:text-sm font-semibold text-mint select-none"
+                  id="prompt-label"
+                  class="font-mono text-xs sm:text-sm font-semibold text-mint select-none whitespace-nowrap"
                   >milan@sys:~$</span
                 >
                 <input
@@ -246,7 +248,7 @@
                   type="text"
                   autocomplete="off"
                   spellcheck="false"
-                  placeholder="type 'help', 'whoami', 'projects'..."
+                  placeholder="type 'help' · Tab to complete · ↑↓ history"
                   aria-label="Terminal command input"
                   class="w-full bg-transparent font-mono text-xs sm:text-sm text-ink placeholder-muted/60 focus:outline-none"
                 />
@@ -373,17 +375,20 @@
         help: `
                 <div class="space-y-1">
                     <div class="text-mint font-semibold">Available commands:</div>
-                    <div>• <span class="font-semibold text-ink">whoami</span> — About Me &amp; engineering mindset</div>
-                    <div>• <span class="font-semibold text-ink">where</span> — Current role &amp; systems owned at Skill.College</div>
-                    <div>• <span class="font-semibold text-ink">projects</span> — Independent &amp; client builds from zero</div>
-                    <div>• <span class="font-semibold text-ink">scale</span> — Microservice mesh, caching &amp; infra architecture</div>
-                    <div>• <span class="font-semibold text-ink">impact</span> — Workflow automation, integrations &amp; team growth</div>
-                    <div>• <span class="font-semibold text-ink">stacks</span> — Frontend → Backend → DevOps → Security</div>
-                    <div>• <span class="font-semibold text-ink">learning</span> — Current R&amp;D in Quantum Engineering</div>
-                    <div>• <span class="font-semibold text-ink">github</span> — Live GitHub metrics &amp; language breakdown</div>
-                    <div>• <span class="font-semibold text-ink">contact</span> — Email, GitHub &amp; LinkedIn endpoints</div>
-                    <div>• <span class="font-semibold text-ink">clear</span> — Clear terminal output</div>
-                    <div>• <span class="font-semibold text-ink">back</span> — Return to the main portfolio (also: cd .., exit, home)</div>
+                    <div>• <span data-cmd="whoami" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">whoami</span> — About Me &amp; engineering mindset</div>
+                    <div>• <span data-cmd="where" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">where</span> — Current role &amp; systems owned at Skill.College</div>
+                    <div>• <span data-cmd="projects" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">projects</span> — Independent &amp; client builds from zero</div>
+                    <div>• <span data-cmd="scale" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">scale</span> — Microservice mesh, caching &amp; infra architecture</div>
+                    <div>• <span data-cmd="impact" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">impact</span> — Workflow automation, integrations &amp; team growth</div>
+                    <div>• <span data-cmd="stacks" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">stacks</span> — Frontend → Backend → DevOps → Security</div>
+                    <div>• <span data-cmd="learning" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">learning</span> — Current R&amp;D in Quantum Engineering</div>
+                    <div>• <span data-cmd="github" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">github</span> — Live GitHub metrics &amp; language breakdown</div>
+                    <div>• <span data-cmd="contact" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">contact</span> — Email, GitHub &amp; LinkedIn endpoints</div>
+                    <div>• <span data-cmd="clear" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">clear</span> — Clear terminal output</div>
+                    <div class="pt-1 text-mint font-semibold">Filesystem:</div>
+                    <div>• <span data-cmd="ls" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">ls</span> · <span class="font-semibold text-ink">cd</span> · <span class="font-semibold text-ink">cat</span> · <span data-cmd="pwd" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">pwd</span> — Browse ~/ like a real shell (try <span data-cmd="cd projects" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">cd projects</span>)</div>
+                    <div>• <span data-cmd="open" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">open</span> &lt;name&gt; — Open github, linkedin, email, resume or portfolio</div>
+                    <div>• <span data-cmd="back" class="font-semibold text-ink cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint">back</span> — Return to the main portfolio (also: exit, home, cd .. from ~)</div>
                 </div>
             `,
         whoami: `
@@ -498,8 +503,6 @@
         learn: "learning",
         quantum: "learning",
         gh: "github",
-        "cd ..": "back",
-        cd: "back",
         exit: "back",
         home: "back",
         v1: "back",
@@ -632,9 +635,130 @@
         terminalOutput.scrollTop = terminalOutput.scrollHeight;
       }
 
+      // ---------- Virtual file system (ls / cd / cat / pwd) ----------
+      let cwd = "~";
+      const promptLabel = document.getElementById("prompt-label");
+      const promptText = () => `milan@sys:${cwd}$`;
+      function setCwd(dir) {
+        cwd = dir;
+        promptLabel.textContent = promptText();
+      }
+
+      // One file per project, cut from the `projects` output so content stays in one place
+      const projectFiles = {};
+      (() => {
+        const names = [
+          "skill-college.md",
+          "rental-management.md",
+          "gheds-land.md",
+          "terminal-portfolio.md",
+        ];
+        const tmp = document.createElement("div");
+        tmp.innerHTML = commands.projects;
+        const blocks = [...tmp.firstElementChild.children].slice(1);
+        names.forEach((n, i) => {
+          if (blocks[i]) projectFiles[n] = blocks[i].outerHTML;
+        });
+      })();
+
+      // Directory -> entries. A string value runs that command; an object holds HTML.
+      const fileSystem = {
+        "~": {
+          "about.txt": "whoami",
+          "experience.txt": "where",
+          "projects/": null,
+          "architecture.md": "scale",
+          "impact.md": "impact",
+          "stack.json": "stacks",
+          "learning.md": "learning",
+          "contact.md": "contact",
+        },
+        "~/projects": Object.fromEntries(
+          Object.entries(projectFiles).map(([n, html]) => [n, { html }]),
+        ),
+      };
+
+      // Turn a typed path into "~", "~/projects", "~/about.txt"... or null / "..root"
+      function resolvePath(path = ".") {
+        const parts =
+          path.startsWith("~") || path.startsWith("/")
+            ? ["~"]
+            : cwd.split("/");
+        for (const seg of path.replace(/^[~/]+/, "").split("/")) {
+          if (!seg || seg === ".") continue;
+          if (seg === "..") {
+            if (parts.length === 1) return "..root";
+            parts.pop();
+          } else parts.push(seg);
+        }
+        return parts.join("/");
+      }
+      const isDir = (p) => p in fileSystem;
+      function getFile(p) {
+        const i = p.lastIndexOf("/");
+        const dir = fileSystem[p.slice(0, i)];
+        const name = p.slice(i + 1);
+        return dir && name in dir && !name.endsWith("/") ? dir[name] : undefined;
+      }
+      function listDir(dir) {
+        return Object.keys(fileSystem[dir]).map((n) => ({
+          name: n.replace(/\/$/, ""),
+          dir: n.endsWith("/"),
+        }));
+      }
+      // Path to show/click: relative when inside the current directory
+      function relPath(abs) {
+        return abs.startsWith(cwd + "/") ? abs.slice(cwd.length + 1) : abs;
+      }
+
+      // ---------- open <name> ----------
+      const openTargets = {
+        github: "https://github.com/MokariyaMilanDev",
+        linkedin: "https://linkedin.com/in/mokariya-milan-dev",
+        email: "mailto:mokariyamilan.dev@gmail.com",
+        resume: "../resume.html",
+        portfolio: "../index.html",
+      };
+
+      // ---------- Output helpers ----------
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      // Typewriter: reveal a response row by row; any key/click/new command finishes it
+      let finishTyping = () => {};
+      function typeOut(el) {
+        finishTyping();
+        if (reduceMotion) return;
+        const rows = [...el.querySelectorAll("div")].filter(
+          (d) => !d.querySelector("div"),
+        );
+        if (rows.length < 2) return;
+        rows.forEach((r) => (r.style.display = "none"));
+        const step = Math.min(45, 500 / rows.length);
+        let i = 0;
+        let timer;
+        const showNext = () => {
+          rows[i++].style.display = "";
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          if (i < rows.length) timer = setTimeout(showNext, step);
+          else finishTyping = () => {};
+        };
+        finishTyping = () => {
+          clearTimeout(timer);
+          rows.forEach((r) => (r.style.display = ""));
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          finishTyping = () => {};
+        };
+        timer = setTimeout(showNext, step);
+      }
+
+      const errorText = (msg) => `<span class="text-signal">${msg}</span>`;
+
       // Append command & output to terminal
       function executeCommand(rawCmd) {
-        const inputKey = rawCmd.trim().toLowerCase();
+        finishTyping();
+        const inputKey = rawCmd.trim().toLowerCase().replace(/\s+/g, " ");
         if (!inputKey) return;
 
         if (inputKey === "clear") {
@@ -642,21 +766,27 @@
           return;
         }
 
-        const cmd = aliases[inputKey] || inputKey;
+        const [first, ...args] = inputKey.split(" ");
+        const cmd = aliases[inputKey] || (args.length ? first : aliases[first] || first);
+        const arg = args.join(" ");
 
-        // Echo user input
+        // Echo user input with the prompt as it was when the command ran
         const userLine = document.createElement("div");
-        userLine.innerHTML = `<span class="text-mint font-semibold">milan@sys:~$</span> <span class="text-ink">${escapeHTML(rawCmd)}</span>`;
+        userLine.innerHTML = `<span class="text-mint font-semibold">${escapeHTML(promptText())}</span> <span class="text-ink">${escapeHTML(rawCmd.trim())}</span>`;
         terminalOutput.appendChild(userLine);
 
         // Generate response
         const responseLine = document.createElement("div");
         responseLine.className = "pl-3 border-l-2 border-mint/60 text-muted";
-
-        if (cmd === "back") {
-          responseLine.innerHTML = `<span class="text-mint">Redirecting to main portfolio...</span>`;
+        const respond = (html) => {
+          responseLine.innerHTML = html;
           terminalOutput.appendChild(responseLine);
           terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          typeOut(responseLine);
+        };
+
+        if (cmd === "back") {
+          respond(`<span class="text-mint">Redirecting to main portfolio...</span>`);
           setTimeout(() => (window.location.href = "../index.html"), 400);
           return;
         }
@@ -669,18 +799,151 @@
           return;
         }
 
-        if (commands[cmd]) {
-          responseLine.innerHTML = commands[cmd];
-        } else {
-          responseLine.innerHTML = `Command not found: <span class="text-signal font-semibold">${escapeHTML(inputKey)}</span>. Type <span class="underline text-ink">help</span> for valid commands.`;
+        if (cmd === "pwd") {
+          return respond(`<span class="text-ink">${cwd.replace("~", "/home/milan")}</span>`);
         }
 
-        terminalOutput.appendChild(responseLine);
-        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        if (cmd === "ls") {
+          const target = resolvePath(arg || ".");
+          if (target === "..root")
+            return respond(errorText(`ls: cannot access '${escapeHTML(arg)}': Permission denied`));
+          if (getFile(target) !== undefined)
+            return respond(cmdLink(relPath(target), `cat ${relPath(target)}`));
+          if (!isDir(target))
+            return respond(errorText(`ls: cannot access '${escapeHTML(arg)}': No such file or directory`));
+          const items = listDir(target).map(({ name, dir }) => {
+            const path = relPath(`${target}/${name}`);
+            return dir
+              ? `<span class="text-periwinkle">${cmdLink(name + "/", `cd ${path}`)}</span>`
+              : cmdLink(name, `cat ${path}`);
+          });
+          return respond(
+            `<div class="flex flex-wrap gap-x-5 gap-y-1">${items.join("")}</div>` +
+              `<div class="mt-2 text-[11px] text-muted/80">click a file to read it, or type <span class="text-ink">cat &lt;file&gt;</span></div>`,
+          );
+        }
+
+        if (cmd === "cd") {
+          if (!arg || arg === "~") {
+            setCwd("~");
+            return respond("");
+          }
+          const target = resolvePath(arg);
+          if (target === "..root") {
+            // Leaving the terminal's home goes back to the main portfolio
+            respond(`<span class="text-mint">Leaving ~ → redirecting to main portfolio...</span>`);
+            setTimeout(() => (window.location.href = "../index.html"), 400);
+            return;
+          }
+          if (isDir(target)) {
+            setCwd(target);
+            return respond(
+              `<div class="text-[11px] text-muted/80">now in ${escapeHTML(target)} → ${cmdLink("ls")} · ${cmdLink("cd ..")}</div>`,
+            );
+          }
+          return respond(
+            errorText(
+              getFile(target) !== undefined
+                ? `cd: ${escapeHTML(arg)}: Not a directory`
+                : `cd: ${escapeHTML(arg)}: No such file or directory`,
+            ),
+          );
+        }
+
+        if (cmd === "cat") {
+          if (!arg) return respond(errorText("cat: missing file operand. Try ") + cmdLink("ls"));
+          const target = resolvePath(arg);
+          if (isDir(target)) return respond(errorText(`cat: ${escapeHTML(arg)}: Is a directory`));
+          const file = target === "..root" ? undefined : getFile(target);
+          if (file === undefined)
+            return respond(errorText(`cat: ${escapeHTML(arg)}: No such file or directory`));
+          if (typeof file === "string") return respond(commands[file] + nextHint(file));
+          return respond(
+            file.html +
+              `<div class="mt-2 text-[11px] text-muted/80">next → ${cmdLink("ls", `ls ${relPath("~/projects")}`)} · ${cmdLink("open github")} · ${cmdLink("contact")}</div>`,
+          );
+        }
+
+        if (cmd === "open") {
+          const url = openTargets[arg];
+          if (!url) {
+            return respond(
+              (arg ? errorText(`open: unknown target '${escapeHTML(arg)}'. `) : "") +
+                `Usage: open ${Object.keys(openTargets)
+                  .map((t) => cmdLink(t, `open ${t}`))
+                  .join(" | ")}`,
+            );
+          }
+          if (url.startsWith("mailto:")) window.location.href = url;
+          else window.open(url, "_blank", "noopener");
+          return respond(
+            `Opening <a href="${url}" target="_blank" rel="noopener" class="text-mint underline">${url.replace(/^(mailto:|https:\/\/|\.\.\/)/, "")} ↗</a>`,
+          );
+        }
+
+        if (commands[cmd]) {
+          respond(commands[cmd] + nextHint(cmd));
+        } else {
+          const guess = suggestCommand(first);
+          respond(
+            `Command not found: <span class="text-signal font-semibold">${escapeHTML(first)}</span>. ` +
+              (guess
+                ? `Did you mean ${cmdLink(guess)}?`
+                : `Type ${cmdLink("help")} for valid commands.`),
+          );
+        }
+      }
+
+      // Clickable command name inside terminal output
+      function cmdLink(name, command = name) {
+        return `<span data-cmd="${escapeHTML(command)}" class="font-semibold text-ink ${"cursor-pointer underline decoration-dotted decoration-slateLine underline-offset-4 hover:text-mint hover:decoration-mint"}">${escapeHTML(name)}</span>`;
+      }
+
+      // Suggested follow-up commands, so visitors can keep exploring by clicking
+      const nextCommands = {
+        help: ["whoami", "projects"],
+        whoami: ["where", "projects", "ls"],
+        where: ["projects", "impact", "scale"],
+        projects: ["cd projects", "scale", "contact"],
+        scale: ["impact", "stacks"],
+        impact: ["projects", "contact"],
+        stacks: ["learning", "github"],
+        learning: ["github", "contact"],
+        contact: ["open linkedin", "open github", "open resume"],
+      };
+      function nextHint(cmd) {
+        const next = nextCommands[cmd];
+        if (!next) return "";
+        return `<div class="mt-2 text-[11px] text-muted/80">next → ${next.map((c) => cmdLink(c)).join(" · ")}</div>`;
+      }
+
+      // "Did you mean...?" using edit distance against known commands
+      function editDistance(a, b) {
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++)
+          for (let j = 1; j <= b.length; j++)
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+            );
+        return dp[a.length][b.length];
+      }
+      function suggestCommand(input) {
+        let best = null;
+        let bestDist = Infinity;
+        for (const c of [...primaryCommands, ...aliasCommands]) {
+          const d = editDistance(input, c);
+          if (d < bestDist) [best, bestDist] = [c, d];
+        }
+        const limit = input.length <= 4 ? 1 : 2;
+        return bestDist <= limit ? best : null;
       }
 
       // Helper for quick command buttons
       function runQuickCommand(cmd) {
+        pushHistory(cmd);
         terminalInput.value = "";
         executeCommand(cmd);
         terminalInput.focus();
@@ -702,14 +965,216 @@
       }
 
       // Handle form submit
+      // Command history (↑ / ↓), kept for the browser session
+      const HISTORY_KEY = "milan-sh-history";
+      const HISTORY_LIMIT = 50;
+      let cmdHistory = [];
+      try {
+        cmdHistory = JSON.parse(sessionStorage.getItem(HISTORY_KEY)) || [];
+      } catch (_) {}
+      let historyIndex = cmdHistory.length; // cmdHistory.length = the live draft line
+      let draft = "";
+
+      function pushHistory(rawCmd) {
+        const cmd = rawCmd.trim();
+        if (cmd && cmdHistory[cmdHistory.length - 1] !== cmd) {
+          cmdHistory.push(cmd);
+          if (cmdHistory.length > HISTORY_LIMIT) cmdHistory.shift();
+          try {
+            sessionStorage.setItem(HISTORY_KEY, JSON.stringify(cmdHistory));
+          } catch (_) {}
+        }
+        historyIndex = cmdHistory.length;
+        draft = "";
+      }
+
+      function showHistoryEntry(value) {
+        terminalInput.value = value;
+        // Put the caret at the end, like a real shell
+        requestAnimationFrame(() =>
+          terminalInput.setSelectionRange(value.length, value.length),
+        );
+      }
+
+      terminalInput.addEventListener("keydown", (e) => {
+        finishTyping();
+        if (e.key === "ArrowUp") {
+          if (!cmdHistory.length || historyIndex === 0) return e.preventDefault();
+          e.preventDefault();
+          if (historyIndex === cmdHistory.length) draft = terminalInput.value;
+          historyIndex--;
+          showHistoryEntry(cmdHistory[historyIndex]);
+        } else if (e.key === "ArrowDown") {
+          if (historyIndex === cmdHistory.length) return;
+          e.preventDefault();
+          historyIndex++;
+          showHistoryEntry(
+            historyIndex === cmdHistory.length ? draft : cmdHistory[historyIndex],
+          );
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          completeCommand();
+        }
+      });
+
+      // Tab completion: main commands first, aliases only if no main command matches
+      const primaryCommands = [
+        ...Object.keys(commands).filter((k) => commands[k]),
+        "github",
+        "clear",
+        "back",
+        "ls",
+        "cd",
+        "cat",
+        "pwd",
+        "open",
+      ];
+      const aliasCommands = Object.keys(aliases).filter(
+        (k) => !primaryCommands.includes(k),
+      );
+
+      // Candidates for the argument of ls / cd / cat / open
+      function argumentCandidates(command, partial) {
+        if (command === "open") return Object.keys(openTargets);
+        const slash = partial.lastIndexOf("/");
+        const dirPart = slash >= 0 ? partial.slice(0, slash + 1) : "";
+        const dir = resolvePath(dirPart || ".");
+        if (!isDir(dir)) return [];
+        return listDir(dir)
+          .filter(({ dir }) => command !== "cd" || dir)
+          .map(({ name, dir }) => dirPart + name + (dir ? "/" : ""));
+      }
+
+      function completeCommand() {
+        const value = terminalInput.value.trimStart().toLowerCase();
+        const space = value.indexOf(" ");
+        let lead = "";
+        let typed = value;
+        let matches;
+
+        if (space >= 0) {
+          // Completing an argument, e.g. "cat pro" -> "cat projects/"
+          const command = value.slice(0, space);
+          if (!["ls", "cd", "cat", "open"].includes(command)) return;
+          lead = value.slice(0, space + 1);
+          typed = value.slice(space + 1);
+          matches = argumentCandidates(command, typed).filter((c) =>
+            c.startsWith(typed),
+          );
+        } else {
+          matches = primaryCommands.filter((c) => c.startsWith(typed));
+          if (!matches.length)
+            matches = aliasCommands.filter((c) => c.startsWith(typed));
+        }
+        if (!matches.length) return;
+
+        if (matches.length === 1) {
+          showHistoryEntry(lead + matches[0]);
+          return;
+        }
+
+        // Several matches: extend to their shared prefix, otherwise list them
+        let prefix = matches[0];
+        for (const m of matches)
+          while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
+
+        if (prefix.length > typed.length) {
+          showHistoryEntry(lead + prefix);
+        } else {
+          const line = document.createElement("div");
+          line.innerHTML =
+            `<span class="text-mint font-semibold">${escapeHTML(promptText())}</span> <span class="text-ink">${escapeHTML(terminalInput.value)}</span>` +
+            `<div class="pl-3 text-muted">${matches
+              .map((m) => `<span class="text-ink mr-4">${escapeHTML(m.slice(m.lastIndexOf("/", m.length - 2) + 1))}</span>`)
+              .join("")}</div>`;
+          terminalOutput.appendChild(line);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+      }
+
       terminalForm.addEventListener("submit", (e) => {
         e.preventDefault();
+        pushHistory(terminalInput.value);
         executeCommand(terminalInput.value);
         terminalInput.value = "";
       });
 
-      // Autofocus terminal input when clicking inside the terminal card
-      terminalOutput.addEventListener("click", () => terminalInput.focus());
+      // Clicking a command name in the output runs it; any other click focuses
+      // the input (unless the visitor is selecting text to copy)
+      terminalOutput.addEventListener("click", (e) => {
+        finishTyping();
+        const link = e.target.closest("[data-cmd]");
+        if (link) return runQuickCommand(link.dataset.cmd);
+        if (!window.getSelection().toString()) terminalInput.focus();
+      });
+
+      // Boot sequence: once per browser session, then auto-run whoami
+      let bootCancelled = false;
+      terminalInput.addEventListener("keydown", () => (bootCancelled = true), {
+        once: true,
+      });
+      terminalForm.addEventListener("submit", () => (bootCancelled = true));
+      document
+        .querySelectorAll("[onclick^='runQuickCommand']")
+        .forEach((b) => b.addEventListener("click", () => (bootCancelled = true)));
+
+      async function bootSequence() {
+        let booted = false;
+        try {
+          booted = sessionStorage.getItem("milan-sh-booted") === "1";
+          sessionStorage.setItem("milan-sh-booted", "1");
+        } catch (_) {}
+        if (booted || reduceMotion) return;
+
+        const lines = [
+          "Loading kernel modules: fastapi, nextjs, postgres",
+          "Mounting /projects",
+          "Starting container runtime (docker, k8s)",
+          "Connecting to github.com/MokariyaMilanDev",
+        ];
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const bootBox = document.createElement("div");
+        bootBox.className = "text-[11px] text-muted space-y-0.5";
+        terminalOutput.appendChild(bootBox);
+
+        for (const text of lines) {
+          await wait(220);
+          if (bootCancelled) return;
+          const line = document.createElement("div");
+          line.innerHTML = `<span class="text-mint">[  OK  ]</span> ${text}`;
+          bootBox.appendChild(line);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+        await wait(350);
+        if (!bootCancelled) executeCommand("whoami");
+      }
+
+      // Deep links: 2.0/?cmd=projects  or  ?cmd=cd projects,cat gheds-land.md
+      // Commands that leave the page or open tabs are not allowed from a link.
+      function runDeepLink() {
+        let raw = null;
+        try {
+          raw = new URLSearchParams(window.location.search).get("cmd");
+        } catch (_) {}
+        if (!raw) return false;
+        const blocked = ["back", "exit", "home", "v1", "open"];
+        const list = raw
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean)
+          .filter((c) => !blocked.includes(c.toLowerCase().split(" ")[0]))
+          .slice(0, 5);
+        list.forEach((c) => {
+          const [name, ...rest] = c.toLowerCase().split(/\s+/);
+          if (name === "cd" && resolvePath(rest.join(" ")) === "..root") return;
+          pushHistory(c);
+          executeCommand(c);
+        });
+        finishTyping();
+        return list.length > 0;
+      }
+
+      if (!runDeepLink()) bootSequence();
     </script>
   </body>
 </html>
