@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Milan Mokariya — Full Stack &amp; DevOps Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              canvas: "#0D1110",
+              surface: "#141A18",
+              panel: "#19211E",
+              ink: "#F1F5F3",
+              muted: "#94A39E",
+              mint: "#8CE99A",
+              forest: "#4ADE80",
+              periwinkle: "#A5B4FC",
+              signal: "#F97316",
+              slateLine: "#26302C",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Custom subtle animations & crisp dark schematic styling */
+      body {
+        background-color: #0d1110;
+        color: #f1f5f3;
+        overflow-x: hidden;
+      }
+
+      /* Vertical editorial text (inspired by Bonsai reference) */
+      .vertical-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+      }
+
+      /* Crisp hard-edge offset shadow adapted for dark mode */
+      .hard-shadow {
+        box-shadow: 4px 4px 0px #050707;
+      }
+      .hard-shadow-sm {
+        box-shadow: 2.5px 2.5px 0px #050707;
+      }
+      .hard-shadow-hover {
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .hard-shadow-hover:hover {
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 5.5px 5.5px 0px #050707;
+      }
+      .hard-shadow-hover:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #050707;
+      }
+
+      /* Blinking terminal cursor */
+      @keyframes blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .cursor-blink {
+        animation: blink 1s infinite;
+      }
+
+      /* Animated data packet flow along SVG paths */
+      @keyframes dashFlow {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      .flow-line {
+        stroke-dasharray: 4 4;
+        animation: dashFlow 1.2s linear infinite;
+      }
+
+      /* Subtle pulse for signal dots */
+      @keyframes signalPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.4);
+          opacity: 0.7;
+        }
+      }
+      .signal-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: signalPulse 2s ease-in-out infinite;
+      }
+
+      /* Custom scrollbar inside minimal terminal */
+      .terminal-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .terminal-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .terminal-scroll::-webkit-scrollbar-thumb {
+        background: #2f3b36;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col justify-between selection:bg-mint selection:text-canvas antialiased"
+  >
+    <!-- Main Hero Section: Full-Width Layout -->
+    <main
+      class="w-full max-w-7xl mx-auto px-5 sm:px-10 py-6 lg:py-10 flex-grow flex items-center"
+    >
+      <div class="w-full">
+        <!-- Top Micro Tag & Vertical Rail Wrapper -->
+        <div class="flex items-start gap-4 sm:gap-6">
+          <!-- Vertical Editorial Rail (Desktop) -->
+          <div class="hidden sm:flex flex-col items-center pt-2 select-none">
+            <span
+              class="vertical-label font-mono text-[11px] tracking-[0.25em] text-muted/70 uppercase"
+            >
+              mokariya.milan // v2.0
+            </span>
+            <div class="w-[1px] h-24 bg-slateLine mt-4"></div>
+          </div>
+
+          <!-- Primary Hero Copy & Full-Width Interactive CLI -->
+          <div class="flex-1 w-full">
+            <div
+              class="inline-flex items-center gap-2 font-mono text-xs text-mint bg-mint/10 border border-mint/30 px-2.5 py-1 rounded-md mb-4"
+            >
+              <span>>_</span>
+              <span>FULL STACK &amp; DEVOPS ENGINEER</span>
+            </div>
+
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-ink leading-[1.08]"
+            >
+              MOKARIYA <span class="font-semibold">MILAN</span>
+            </h1>
+
+            <p
+              class="mt-3 text-sm sm:text-base text-muted max-w-2xl leading-relaxed font-normal"
+            >
+              Full Stack Engineer who
+              <span
+                class="text-ink font-medium underline decoration-mint decoration-2 underline-offset-4"
+                >loves to design systems with passion</span
+              >—architecting scalable microservices, workflow engines, and
+              resilient web platforms from scratch.
+            </p>
+
+            <!-- Full-Width Interactive Minimal Terminal Box -->
+            <div
+              class="mt-7 w-full bg-surface border-[1.5px] border-slateLine rounded-xl hard-shadow overflow-hidden"
+            >
+              <!-- Terminal Title Bar -->
+              <div
+                class="bg-panel border-b-[1.5px] border-slateLine px-4 py-2.5 flex items-center justify-between"
+              >
+                <div class="flex items-center gap-1.5">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full border border-ink/30 bg-signal"
+                  ></span>
+                  <span
+                    class="w-2.5 h-2.5 rounded-full border border-ink/30 bg-mint"
+                  ></span>
+                  <span
+                    class="w-2.5 h-2.5 rounded-full border border-ink/30 bg-periwinkle"
+                  ></span>
+                </div>
+                <span class="font-mono text-[11px] text-muted"
+                  >bash — milan@sys-node:~</span
+                >
+                <button
+                  onclick="runQuickCommand('clear')"
+                  class="font-mono text-[10px] text-muted hover:text-ink uppercase tracking-wider cursor-pointer"
+                >
+                  [clear]
+                </button>
+              </div>
+
+              <!-- Terminal Output History -->
+              <div
+                id="terminal-output"
+                class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed text-ink min-h-[240px] max-h-96 overflow-y-auto terminal-scroll space-y-2.5 bg-surface"
+              >
+                <div class="text-muted">
+                  Welcome to
+                  <span class="text-ink font-semibold">milan.sh (v2.0)</span>.
+                  Type
+                  <span
+                    class="bg-panel border border-slateLine px-1.5 py-0.5 rounded text-mint"
+                    >help</span
+                  >
+                  or click a command pill below to inspect the system.
+                </div>
+              </div>
+
+              <!-- Interactive Input Line -->
+              <form
+                id="terminal-form"
+                class="border-t border-slateLine px-4 py-3 bg-panel/70 flex items-center gap-2"
+              >
+                <span
+                  class="font-mono text-xs sm:text-sm font-semibold text-mint select-none"
+                  >milan@sys:~$</span
+                >
+                <input
+                  id="terminal-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="type 'help', 'whoami', 'projects'..."
+                  aria-label="Terminal command input"
+                  class="w-full bg-transparent font-mono text-xs sm:text-sm text-ink placeholder-muted/60 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  title="Execute command"
+                  class="bg-periwinkle border border-ink/40 px-2.5 py-0.5 rounded font-mono text-[11px] font-semibold text-canvas hard-shadow-sm hard-shadow-hover cursor-pointer"
+                >
+                  ↵
+                </button>
+              </form>
+            </div>
+
+            <!-- Quick-Click Command Pills -->
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] text-muted/70 mr-1"
+                >QUICK_EXEC:</span
+              >
+              <button
+                onclick="runQuickCommand('whoami')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                whoami
+              </button>
+              <button
+                onclick="runQuickCommand('where')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                where
+              </button>
+              <button
+                onclick="runQuickCommand('projects')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                projects
+              </button>
+              <button
+                onclick="runQuickCommand('scale')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-periwinkle hover:text-periwinkle transition-colors cursor-pointer"
+              >
+                scale
+              </button>
+              <button
+                onclick="runQuickCommand('impact')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                impact
+              </button>
+              <button
+                onclick="runQuickCommand('stacks')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                stacks
+              </button>
+              <button
+                onclick="runQuickCommand('learning')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-periwinkle hover:text-periwinkle transition-colors cursor-pointer"
+              >
+                learning
+              </button>
+              <button
+                onclick="runQuickCommand('github')"
+                class="font-mono text-xs bg-surface border border-slateLine text-ink px-2.5 py-1 rounded-md hover:border-mint hover:text-mint transition-colors cursor-pointer"
+              >
+                github
+              </button>
+              <button
+                onclick="runQuickCommand('contact')"
+                class="font-mono text-xs bg-mint text-canvas font-medium border border-mint px-2.5 py-1 rounded-md hover:bg-forest transition-colors cursor-pointer"
+              >
+                contact
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Footer / Scroll Cue -->
+    <footer
+      class="w-full max-w-7xl mx-auto px-5 sm:px-10 py-4 border-t border-slateLine flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted"
+    >
+      <div class="flex items-center gap-3">
+        <!-- Brand Mark moved from header -->
+        <div
+          class="bg-surface border border-slateLine text-ink font-mono text-xs font-semibold px-2.5 py-1 rounded-md tracking-wider flex items-center gap-1.5"
+        >
+          <span class="w-2 h-2 rounded-full bg-mint inline-block"></span>
+          <span>MM://01</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a
+          href="https://github.com/MokariyaMilanDev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-ink transition-colors"
+          >GITHUB ↗</a
+        >
+        <a
+          href="https://linkedin.com/in/mokariya-milan-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-ink transition-colors"
+          >LINKEDIN ↗</a
+        >
+        <a
+          href="mailto:mokariyamilan.dev@gmail.com"
+          class="hover:text-ink transition-colors"
+          >EMAIL ↗</a
+        >
+      </div>
+    </footer>
+
+    <!-- Interactive Terminal & Live GitHub Metrics Logic -->
+    <script>
+      const terminalForm = document.getElementById("terminal-form");
+      const terminalInput = document.getElementById("terminal-input");
+      const terminalOutput = document.getElementById("terminal-output");
+
+      // Command responses dictionary synced with Milan's evergreen portfolio profile
+      const commands = {
+        help: `
+                <div class="space-y-1">
+                    <div class="text-mint font-semibold">Available commands:</div>
+                    <div>• <span class="font-semibold text-ink">whoami</span> — About Me &amp; engineering mindset</div>
+                    <div>• <span class="font-semibold text-ink">where</span> — Current role &amp; systems owned at Skill.College</div>
+                    <div>• <span class="font-semibold text-ink">projects</span> — Independent &amp; client builds from zero</div>
+                    <div>• <span class="font-semibold text-ink">scale</span> — Microservice mesh, caching &amp; infra architecture</div>
+                    <div>• <span class="font-semibold text-ink">impact</span> — Workflow automation, integrations &amp; team growth</div>
+                    <div>• <span class="font-semibold text-ink">stacks</span> — Frontend → Backend → DevOps → Security</div>
+                    <div>• <span class="font-semibold text-ink">learning</span> — Current R&amp;D in Quantum Engineering</div>
+                    <div>• <span class="font-semibold text-ink">github</span> — Live GitHub metrics &amp; language breakdown</div>
+                    <div>• <span class="font-semibold text-ink">contact</span> — Email, GitHub &amp; LinkedIn endpoints</div>
+                    <div>• <span class="font-semibold text-ink">clear</span> — Clear terminal output</div>
+                </div>
+            `,
+        whoami: `
+                <div class="space-y-1.5">
+                    <div><span class="font-semibold text-ink">Milan Mokariya</span> — Full Stack &amp; DevOps Engineer who loves to design systems with passion.</div>
+                    <div class="text-muted">I enjoy taking complex, ambiguous workflows and turning them into clean relational schemas, modular APIs, and reliable multi-tenant architectures. Over <span class="font-semibold text-ink">2.5+ years</span> of shipping production code, my focus spans end-to-end engineering—from Next.js interfaces to high-throughput FastAPI backends and containerized infrastructure.</div>
+                </div>
+            `,
+        about: null, // Alias handled below
+        info: null, // Alias handled below
+        where: `
+                <div class="space-y-1.5">
+                    <div class="text-mint font-semibold">Skill.College — Drona Education Foundation [June 2024 – Present]</div>
+                    <div class="text-muted">Role: <span class="text-ink font-semibold">Full-Stack Engineer — End-to-End Technical Ownership</span></div>
+                    <div class="text-muted">• <span class="font-semibold text-ink">Lead Management CRM (Skill.College):</span> Independently architected and own the multi-tenant <span class="text-ink font-semibold">lead_management</span> microservice (<span class="text-ink">400+</span> HTTP API endpoints).</div>
+                    <div class="text-muted">• <span class="font-semibold text-ink">Automated Paper Engine (Skill.College):</span> Designed relational schemas and backend template logic to automate academic question-paper generation and eliminate manual formatting.</div>
+                    <div class="text-muted">• <span class="font-semibold text-ink">Cross-Team Delivery:</span> Coordinate technical architecture, task estimation, and code reviews across <span class="text-ink">9 engineers</span> (5 Backend, 3 Web Frontend, 1 Mobile App).</div>
+                </div>
+            `,
+        work: null, // Alias
+        projects: `
+                <div class="space-y-3 text-muted">
+                    <div class="text-mint font-semibold">Featured Systems &amp; Production Platforms:</div>
+                    
+                    <div class="bg-panel/60 border border-slateLine rounded-lg p-3 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-semibold text-ink">01. Skill.College — EdTech Platform</span>
+                            <span class="text-xs text-mint font-medium">[Next.js • TypeScript • FastAPI • PostgreSQL • Docker • K8s]</span>
+                        </div>
+                        <div class="text-xs">Full Stack &amp; DevOps Developer (June 2024 – Present). Built and maintained scalable multi-tenant architecture handling thousands of users with focus on performance and reliability.</div>
+                        <div class="flex flex-wrap gap-2 pt-0.5 text-[11px] font-semibold text-ink">
+                            <span class="bg-surface border border-slateLine px-2 py-0.5 rounded text-mint">16k+ Leads Managed</span>
+                            <span class="bg-surface border border-slateLine px-2 py-0.5 rounded text-periwinkle">399 HTTP APIs</span>
+                            <span class="bg-surface border border-slateLine px-2 py-0.5 rounded text-mint">99.99% Uptime</span>
+                            <span class="bg-surface border border-slateLine px-2 py-0.5 rounded text-ink">CI/CD: 30m → 10m</span>
+                        </div>
+                        <div class="text-xs space-y-0.5 pt-1">
+                            <div>• <span class="text-ink font-medium">Frontend Engineering:</span> Developed core interfaces in Next.js/TypeScript &amp; SCSS, including a custom Rich Editor and Automated Exam/Paper generation flows.</div>
+                            <div>• <span class="text-ink font-medium">Backend &amp; Architecture:</span> Transitioned to full backend ownership—architecting the <span class="text-ink">Lead Management CRM</span> microservice, custom workflow engines, async queues, and inter-service communication (Auth, Notification, Form, Payment, Ticket).</div>
+                            <div>• <span class="text-ink font-medium">DevOps &amp; Delivery:</span> Implemented Docker/K8s scaling, CloudNativePG backups, and CI/CD pipelines cutting deployment time from 30min to 10min.</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="font-semibold text-ink">02. Rental Management System</span> <span class="text-xs text-periwinkle">[Next.js • PostgreSQL • System Design]</span><br>
+                        <span class="text-xs">Gathered business requirements directly from stakeholder, architected normalized relational database schemas from zero, and deployed the complete full-stack platform.</span>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-ink">03. Ghed's Land</span> <span class="text-xs text-periwinkle">[FastAPI • Next.js • TypeScript • PostgreSQL • Docker]</span><br>
+                        <span class="text-xs">Farmer-centric digital platform built end-to-end with custom JWT/RBAC security, relational data modeling, and containerized Docker deployment.</span>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-ink">04. Terminal System Portfolio (v2.0)</span> <span class="text-xs text-periwinkle">[HTML5 • Tailwind CSS • Vanilla JS • GitHub API]</span><br>
+                        <span class="text-xs">Minimal interactive CLI portfolio engineered for engineering leads and recruiters with live GitHub telemetry.</span>
+                    </div>
+                </div>
+            `,
+        scale: `
+                <div class="space-y-1 text-muted">
+                    <div class="text-periwinkle font-semibold">[SYSTEM_DESIGN] How I Architect Systems That Scale:</div>
+                    <div>• <span class="font-semibold text-ink">Microservice Mesh:</span> Decoupled <span class="text-ink">lead_management</span> communicating cleanly with internal <span class="text-ink">Auth</span>, <span class="text-ink">Notification</span>, <span class="text-ink">Form</span>, <span class="text-ink">Payment</span>, and <span class="text-ink">Ticket</span> services.</div>
+                    <div>• <span class="font-semibold text-ink">Caching &amp; Async Queues:</span> Redis caching layer + internal queue workers for non-blocking background tasks and high-throughput API responses.</div>
+                    <div>• <span class="font-semibold text-ink">Multi-Tenant Data Modeling:</span> Normalized PostgreSQL schemas engineered from scratch for tenant isolation and clean data integrity.</div>
+                    <div>• <span class="font-semibold text-ink">Container &amp; DB Infra R&amp;D:</span> Provisioned dev Kubernetes clusters and deployed PostgreSQL high-availability/backup clusters via <span class="text-ink">CloudNativePG</span>.</div>
+                </div>
+            `,
+        arch: null, // Alias
+        impact: `
+                <div class="space-y-1 text-muted">
+                    <div class="text-mint font-semibold">[GROWTH &amp; OWNERSHIP] Engineering That Moves Metrics:</div>
+                    <div>• <span class="font-semibold text-ink">Workflow Automation Engine:</span> Built custom trigger-action automation &amp; notification campaigns from scratch, replacing repetitive manual counsellor workflows.</div>
+                    <div>• <span class="font-semibold text-ink">Acquisition &amp; Payment Pipelines:</span> Integrated external revenue and lead channels including <span class="text-ink">CCAvenue</span>, <span class="text-ink">Google Ads</span>, <span class="text-ink">Meta Ads</span>, and <span class="text-ink">Shiksha</span>.</div>
+                    <div>• <span class="font-semibold text-ink">Performance &amp; SEO:</span> Optimized API latency, database query paths, and public web SEO alongside senior frontend engineers.</div>
+                    <div>• <span class="font-semibold text-ink">Team Unblocking:</span> Drive task breakdown, API contracts, and code reviews so web and mobile UI teams ship cleanly in parallel.</div>
+                </div>
+            `,
+        grow: null, // Alias
+        stacks: `
+                <div class="space-y-1 text-muted">
+                    <div><span class="font-semibold text-mint">01. Frontend:</span> Next.js, React.js, TypeScript, JavaScript (ES6+), Tailwind CSS, Redux, HTML5/CSS3</div>
+                    <div><span class="font-semibold text-mint">02. Backend:</span> Python, FastAPI, Node.js, Express.js, SQLAlchemy, PostgreSQL, MySQL, MongoDB, Redis, Async Queues</div>
+                    <div><span class="font-semibold text-mint">03. DevOps:</span> Docker, Kubernetes (Pods/Services/Clusters), CloudNativePG, Linux CLI, CI/CD, ELK, Grafana, OpenTelemetry</div>
+                    <div><span class="font-semibold text-mint">04. Security:</span> JWT / Bearer Authentication, Role-Based Access Control (RBAC), API Permission Guards</div>
+                </div>
+            `,
+        stack: null, // Alias
+        learning: `
+                <div class="space-y-1.5 text-muted">
+                    <div class="text-periwinkle font-semibold">[ACTIVE_R&amp;D] Current Self-Directed Learning:</div>
+                    <div>• <span class="font-semibold text-ink">Quantum Computing &amp; Engineering:</span> Studying quantum gates, circuits, and quantum algorithms through Microsoft's Quantum documentation—writing programs in <span class="text-mint font-semibold">Microsoft Q# (.qs)</span> and <span class="text-mint font-semibold">OpenQASM (.qasm)</span>.</div>
+                    <div>• <span class="font-semibold text-ink">Distributed Systems &amp; Observability:</span> Deepening hands-on architecture patterns around OpenTelemetry, Grafana, and resilient database design.</div>
+                </div>
+            `,
+        contact: `
+                <div class="space-y-1 text-muted">
+                    <div><span class="font-semibold text-ink">Email:</span> <a href="mailto:mokariyamilan.dev@gmail.com" class="underline text-mint hover:text-ink">mokariyamilan.dev@gmail.com</a></div>
+                    <div><span class="font-semibold text-ink">GitHub:</span> <a href="https://github.com/MokariyaMilanDev" target="_blank" class="underline text-mint hover:text-ink">github.com/MokariyaMilanDev</a></div>
+                    <div><span class="font-semibold text-ink">LinkedIn:</span> <a href="https://linkedin.com/in/mokariya-milan-dev" target="_blank" class="underline text-mint hover:text-ink">linkedin.com/in/mokariya-milan-dev</a></div>
+                </div>
+            `,
+      };
+
+      // Command aliases so natural variations always work
+      const aliases = {
+        about: "whoami",
+        info: "whoami",
+        work: "where",
+        experience: "where",
+        arch: "scale",
+        grow: "impact",
+        stack: "stacks",
+        learn: "learning",
+        quantum: "learning",
+        gh: "github",
+      };
+
+      // Live GitHub API fetcher & language breakdown bar (matching user's Most Used Languages widget)
+      async function fetchGitHubMetrics(targetElement) {
+        try {
+          const [userRes, reposRes] = await Promise.all([
+            fetch("https://api.github.com/users/MokariyaMilanDev"),
+            fetch(
+              "https://api.github.com/users/MokariyaMilanDev/repos?per_page=100&sort=updated",
+            ),
+          ]);
+
+          if (!userRes.ok || !reposRes.ok) throw new Error("API rate limit");
+
+          const user = await userRes.json();
+          const repos = await reposRes.json();
+
+          // Aggregate primary languages across non-fork repositories
+          const langCounts = {};
+          let totalReposWithLang = 0;
+          let totalStars = 0;
+
+          repos.forEach((repo) => {
+            totalStars += repo.stargazers_count || 0;
+            if (!repo.fork && repo.language) {
+              langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+              totalReposWithLang++;
+            }
+          });
+
+          const langColors = {
+            JavaScript: "#FACC15",
+            TypeScript: "#38BDF8",
+            Python: "#4ADE80",
+            HTML: "#F97316",
+            CSS: "#A855F7",
+            "C#": "#818CF8",
+            Java: "#D97706",
+            Dart: "#14B8A6",
+          };
+
+          const sortedLangs = Object.entries(langCounts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 6)
+            .map(([lang, count]) => ({
+              lang,
+              pct: ((count / (totalReposWithLang || 1)) * 100).toFixed(2),
+              color: langColors[lang] || "#94A39E",
+            }));
+
+          const barSegments = sortedLangs
+            .map(
+              (l) =>
+                `<div style="width: ${l.pct}%; background-color: ${l.color};" title="${l.lang}: ${l.pct}%"></div>`,
+            )
+            .join("");
+
+          const langGrid = sortedLangs
+            .map(
+              (l) => `
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background-color: ${l.color};"></span>
+                            <span class="text-ink">${l.lang}</span>
+                            <span class="text-muted">${l.pct}%</span>
+                        </div>
+                    `,
+            )
+            .join("");
+
+          const recentRepos = repos
+            .filter((r) => !r.fork)
+            .slice(0, 3)
+            .map(
+              (r) =>
+                `<a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="text-mint hover:underline">${r.name}</a>`,
+            )
+            .join(" • ");
+
+          targetElement.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-mint font-semibold">[200 OK] GitHub Telemetry — @${user.login}</span>
+                            <span class="text-xs text-muted">Public Repos: <span class="text-ink font-semibold">${user.public_repos}</span> • Followers: <span class="text-ink font-semibold">${user.followers}</span> • Stars: <span class="text-ink font-semibold">${totalStars}</span></span>
+                        </div>
+                        <div class="bg-panel/80 border border-slateLine rounded-lg p-3 space-y-2.5">
+                            <div class="text-xs font-semibold text-periwinkle">Most Used Languages (Live Repo Distribution)</div>
+                            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-canvas">
+                                ${barSegments}
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-0.5">
+                                ${langGrid}
+                            </div>
+                        </div>
+                        <div class="text-xs text-muted">
+                            Latest Active Repos: ${recentRepos || '<a href="https://github.com/MokariyaMilanDev" target="_blank" class="text-mint underline">github.com/MokariyaMilanDev</a>'}
+                        </div>
+                    </div>
+                `;
+        } catch (err) {
+          // Fallback metrics matching user's GitHub profile card if API rate-limited
+          targetElement.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="text-mint font-semibold">[CACHED] GitHub Metrics — @MokariyaMilanDev</div>
+                        <div class="bg-panel/80 border border-slateLine rounded-lg p-3 space-y-2">
+                            <div class="text-xs font-semibold text-periwinkle">Most Used Languages</div>
+                            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-canvas">
+                                <div style="width: 27.65%; background-color: #FACC15;"></div>
+                                <div style="width: 26.60%; background-color: #F97316;"></div>
+                                <div style="width: 21.65%; background-color: #A855F7;"></div>
+                                <div style="width: 9.59%; background-color: #818CF8;"></div>
+                                <div style="width: 9.30%; background-color: #D97706;"></div>
+                                <div style="width: 5.22%; background-color: #14B8A6;"></div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+                                <div><span class="text-[#FACC15]">●</span> JavaScript 27.65%</div>
+                                <div><span class="text-[#F97316]">●</span> HTML 26.60%</div>
+                                <div><span class="text-[#A855F7]">●</span> CSS 21.65%</div>
+                                <div><span class="text-[#818CF8]">●</span> C# 9.59%</div>
+                                <div><span class="text-[#D97706]">●</span> Java 9.30%</div>
+                                <div><span class="text-[#14B8A6]">●</span> Dart 5.22%</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-muted">Profile: <a href="https://github.com/MokariyaMilanDev" target="_blank" class="text-mint underline">github.com/MokariyaMilanDev ↗</a></div>
+                    </div>
+                `;
+        }
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      // Append command & output to terminal
+      function executeCommand(rawCmd) {
+        const inputKey = rawCmd.trim().toLowerCase();
+        if (!inputKey) return;
+
+        if (inputKey === "clear") {
+          terminalOutput.innerHTML = "";
+          return;
+        }
+
+        const cmd = aliases[inputKey] || inputKey;
+
+        // Echo user input
+        const userLine = document.createElement("div");
+        userLine.innerHTML = `<span class="text-mint font-semibold">milan@sys:~$</span> <span class="text-ink">${escapeHTML(rawCmd)}</span>`;
+        terminalOutput.appendChild(userLine);
+
+        // Generate response
+        const responseLine = document.createElement("div");
+        responseLine.className = "pl-3 border-l-2 border-mint/60 text-muted";
+
+        if (cmd === "github") {
+          responseLine.innerHTML = `<span class="text-xs text-muted animate-pulse">Fetching live GitHub telemetry for @MokariyaMilanDev...</span>`;
+          terminalOutput.appendChild(responseLine);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          fetchGitHubMetrics(responseLine);
+          return;
+        }
+
+        if (commands[cmd]) {
+          responseLine.innerHTML = commands[cmd];
+        } else {
+          responseLine.innerHTML = `Command not found: <span class="text-signal font-semibold">${escapeHTML(inputKey)}</span>. Type <span class="underline text-ink">help</span> for valid commands.`;
+        }
+
+        terminalOutput.appendChild(responseLine);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+
+      // Helper for quick command buttons
+      function runQuickCommand(cmd) {
+        terminalInput.value = "";
+        executeCommand(cmd);
+        terminalInput.focus();
+      }
+
+      // Escape HTML to prevent XSS on input
+      function escapeHTML(str) {
+        return str.replace(
+          /[&<>'"]/g,
+          (tag) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              "'": "&#39;",
+              '"': "&quot;",
+            })[tag],
+        );
+      }
+
+      // Handle form submit
+      terminalForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        executeCommand(terminalInput.value);
+        terminalInput.value = "";
+      });
+
+      // Autofocus terminal input when clicking inside the terminal card
+      terminalOutput.addEventListener("click", () => terminalInput.focus());
+    </script>
+  </body>
+</html>
