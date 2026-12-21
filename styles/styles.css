@@ -1832,3 +1832,29 @@ a {
     margin: 0 auto;
   }
 }
+
+/* Project status pill */
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50vh;
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.project-status.status-current { color: #10b981; }
+.project-status.status-dev { color: #f59e0b; }
+.project-status.status-offline { color: #64748b; }
+.project-status.status-closed { color: #ef4444; }

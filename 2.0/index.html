@@ -153,6 +153,14 @@
 
           <!-- Primary Hero Copy & Full-Width Interactive CLI -->
           <div class="flex-1 w-full">
+            <a
+              href="../index.html"
+              title="Back to main portfolio"
+              class="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-ink border border-slateLine hover:border-ink/40 bg-surface px-2.5 py-1 rounded-md mb-4 mr-2 transition-colors"
+            >
+              <span>←</span>
+              <span>cd ..</span>
+            </a>
             <div
               class="inline-flex items-center gap-2 font-mono text-xs text-mint bg-mint/10 border border-mint/30 px-2.5 py-1 rounded-md mb-4"
             >
@@ -375,6 +383,7 @@
                     <div>• <span class="font-semibold text-ink">github</span> — Live GitHub metrics &amp; language breakdown</div>
                     <div>• <span class="font-semibold text-ink">contact</span> — Email, GitHub &amp; LinkedIn endpoints</div>
                     <div>• <span class="font-semibold text-ink">clear</span> — Clear terminal output</div>
+                    <div>• <span class="font-semibold text-ink">back</span> — Return to the main portfolio (also: cd .., exit, home)</div>
                 </div>
             `,
         whoami: `
@@ -489,6 +498,11 @@
         learn: "learning",
         quantum: "learning",
         gh: "github",
+        "cd ..": "back",
+        cd: "back",
+        exit: "back",
+        home: "back",
+        v1: "back",
       };
 
       // Live GitHub API fetcher & language breakdown bar (matching user's Most Used Languages widget)
@@ -638,6 +652,14 @@
         // Generate response
         const responseLine = document.createElement("div");
         responseLine.className = "pl-3 border-l-2 border-mint/60 text-muted";
+
+        if (cmd === "back") {
+          responseLine.innerHTML = `<span class="text-mint">Redirecting to main portfolio...</span>`;
+          terminalOutput.appendChild(responseLine);
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          setTimeout(() => (window.location.href = "../index.html"), 400);
+          return;
+        }
 
         if (cmd === "github") {
           responseLine.innerHTML = `<span class="text-xs text-muted animate-pulse">Fetching live GitHub telemetry for @MokariyaMilanDev...</span>`;
