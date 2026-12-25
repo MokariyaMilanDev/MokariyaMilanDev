@@ -1858,3 +1858,82 @@ a {
 .project-status.status-dev { color: #f59e0b; }
 .project-status.status-offline { color: #64748b; }
 .project-status.status-closed { color: #ef4444; }
+
+/* ── "Cipher" text effect for the v2.0 nav link (pure CSS) ──
+   Scrambled characters decode into "v2.0", hold, then re-encrypt.
+   Colour tokens — override to re-skin:
+   --ink    main text colour (defaults to currentColor)
+   --ink-2  primary accent   --ink-3  secondary accent
+   Tokens are scoped to .fx-decoder so they can't clash with other styles.
+   The text lives in ::after on an inner span, because .nav-links a::after
+   is already used for the hover underline. */
+.fx-decoder {
+  --ink: currentColor;
+  --ink-2: #c026d3; /* light mode: darker accents so they read on white */
+  --ink-3: #0891b2;
+
+  display: inline-block;
+  /* Fixed width: symbol glyphs (▓ ☰ ▒) can be wider than letters, and the
+     nav must not jitter while the text scrambles */
+  min-width: calc(4ch + 4 * 0.08em);
+  font:
+    600 1em/1.2 "JetBrains Mono",
+    "Fira Code",
+    monospace;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="dark"] .fx-decoder {
+  --ink-2: #ff4fd8;
+  --ink-3: #4ff8ff;
+}
+
+/* Scramble colour is set here, not on the span, so --ink (currentColor)
+   resolves to the link's own colour and the decoded word matches the nav */
+.fx-decoder::after {
+  content: "▓K#1";
+  color: var(--ink-3);
+  animation: fx-decoder 4s steps(1) infinite;
+}
+
+@keyframes fx-decoder {
+  0% {
+    content: "▓K#1";
+    color: var(--ink-3);
+  }
+  8% {
+    content: "v%#▒";
+  }
+  16% {
+    content: "v☰*Q";
+    color: var(--ink-2);
+  }
+  24% {
+    content: "v2*0";
+    color: var(--ink-3);
+  }
+  32% {
+    content: "v2.Ø";
+  }
+  40%,
+  82% {
+    content: "v2.0";
+    color: var(--ink);
+  }
+  88% {
+    content: "▒2*Ø";
+    color: var(--ink-3);
+  }
+  94% {
+    content: "#K.1";
+    color: var(--ink-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-decoder::after {
+    animation: none;
+    content: "v2.0";
+    color: var(--ink);
+  }
+}
